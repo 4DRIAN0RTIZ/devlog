@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Features
+
+- Apply the shared hueman theme ([2f79a99](https://github.com/4DRIAN0RTIZ/devlog/commit/2f79a99a7355f747d70fe94f5f6ca4eabe6a893f))
+
 ## [0.1.0] - 2026-12-15
 
 ### CI
