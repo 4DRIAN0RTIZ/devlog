@@ -37,7 +37,7 @@ function sidebar(current) {
 export function stamp() {
 	const footer = byId('foot');
 	footer.innerHTML = state.loadedOnce
-		? `Actualizado el ${day(state.updatedAt.toISOString())} ${state.updatedAt.toTimeString().slice(0, 8)} &middot; refresco autom&aacute;tico cada ${POLL_MS / 1000} s${state.error ? ' &middot; <span style="color:#f00">sin conexi&oacute;n, mostrando datos anteriores</span>' : ''}`
+		? `Actualizado el ${day(state.updatedAt.toISOString())} ${state.updatedAt.toTimeString().slice(0, 8)} &middot; refresco autom&aacute;tico cada ${POLL_MS / 1000} s${state.error ? ' &middot; <span style="color:var(--t-bad,#f00)">sin conexi&oacute;n, mostrando datos anteriores</span>' : ''}`
 		: 'Cargando...';
 }
 

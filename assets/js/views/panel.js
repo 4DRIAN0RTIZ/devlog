@@ -49,7 +49,7 @@ function initPanel() {
 		const cell = byId(`age${index}`); if (!cell) return;
 		const days = (Date.now() - Date.parse(tool.updatedAt)) / DAY;
 		cell.textContent = ago(Date.now() - Date.parse(tool.updatedAt));
-		cell.style.color = days <= 3 ? '#080' : days <= 10 ? '#880' : days <= 30 ? '#c60' : '#c00';
+		cell.style.color = days <= 3 ? 'var(--t-good, #080)' : days <= 10 ? 'var(--t-warn, #880)' : days <= 30 ? 'var(--t-warn, #c60)' : 'var(--t-bad, #c00)';
 	});
 	tick();
 	const clockInterval = setInterval(tick, 1000);
