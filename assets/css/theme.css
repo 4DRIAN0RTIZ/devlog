@@ -1,0 +1,71 @@
+/* Shared palette. Every rule is scoped to [data-themed], which theme.js sets only
+   after a full valid palette, so the built-in styles stay the fallback. Text sits
+   on --t-bg or --t-card only: those are the surfaces the colors are checked on. */
+
+:root[data-themed] body { background: var(--t-bg); color: var(--t-text); }
+:root[data-themed] a { color: var(--t-accent); }
+:root[data-themed] a:visited { color: var(--t-muted); }
+:root[data-themed] code { background: var(--t-card); outline: 1px solid var(--t-line); }
+:root[data-themed] button,
+:root[data-themed] select { background: var(--t-card); color: var(--t-text); border-color: var(--t-line); }
+
+:root[data-themed] table.frame { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .skip-link { background: var(--t-accent); color: var(--t-on-accent); }
+:root[data-themed] .banner { background: var(--t-card); color: var(--t-warn); border-bottom-color: var(--t-line); }
+:root[data-themed] .banner h1 { color: var(--t-accent); }
+:root[data-themed] .banner .sub { color: var(--t-text); }
+:root[data-themed] .side { background: var(--t-card); border-right-color: var(--t-line); }
+:root[data-themed] .side h3 { background: var(--t-accent); color: var(--t-on-accent); }
+:root[data-themed] .main { background: var(--t-bg); }
+:root[data-themed] .main h2 { color: var(--t-accent); border-bottom-color: var(--t-accent); }
+:root[data-themed] .foot { background: var(--t-card); color: var(--t-good); border-top-color: var(--t-line); }
+:root[data-themed] .foot a { color: var(--t-accent); }
+
+:root[data-themed] table.data th { background: var(--t-accent); color: var(--t-on-accent); }
+:root[data-themed] table.data td { border-color: var(--t-line); }
+:root[data-themed] table.data tr:nth-child(even) td { background: var(--t-card); }
+:root[data-themed] table.data.tools tbody td { background: var(--t-bg); }
+:root[data-themed] table.data.tools tbody:nth-of-type(even) td { background: var(--t-card); }
+:root[data-themed] table.data.tools tr.sub td { color: var(--t-muted); }
+:root[data-themed] .sortable th button { background: transparent; color: inherit; }
+:root[data-themed] .sortable th button:focus-visible { outline-color: var(--t-on-accent); }
+
+:root[data-themed] .post { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .post .head { background: var(--t-bg); border-bottom-color: var(--t-line); }
+:root[data-themed] .post code { background: var(--t-bg); }
+:root[data-themed] .now { color: var(--t-bad); }
+:root[data-themed] .chip { background: var(--t-accent); color: var(--t-on-accent); }
+:root[data-themed] .bar { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .bar div { background: var(--t-good); }
+:root[data-themed] .vis { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .vis.pub { color: var(--t-good); }
+:root[data-themed] .vis.priv { color: var(--t-warn); }
+
+/* Heat levels keep their own bright colors, so their text stays black. */
+:root[data-themed] table.matrix th { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] table.matrix th a { color: var(--t-text); }
+:root[data-themed] table.matrix td.c { border-color: var(--t-line); color: #000; }
+:root[data-themed] table.matrix td.c a { color: #000; }
+:root[data-themed] table.matrix td.c.l0 { color: var(--t-muted); }
+:root[data-themed] .l0 { background: var(--t-card); }
+:root[data-themed] table.matrix td.sel { outline-color: var(--t-accent); }
+:root[data-themed] .legend span { border-color: var(--t-line); }
+
+:root[data-themed] details.month > summary,
+:root[data-themed] .filterbar,
+:root[data-themed] .clippy { background: var(--t-card); border-color: var(--t-line); }
+
+:root[data-themed] .lights { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .lights i { background: var(--t-line); }
+:root[data-themed] .lights i.on-r { background: var(--t-bad); }
+:root[data-themed] .lights i.on-a { background: var(--t-warn); }
+:root[data-themed] .lights i.on-g { background: var(--t-good); }
+:root[data-themed] .vu { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .vu div.col { color: var(--t-good); }
+:root[data-themed] .vu .bar2 { background: linear-gradient(var(--t-bad), var(--t-warn) 35%, var(--t-good) 70%); }
+:root[data-themed] .tama { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .defrag { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .defrag i { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .defrag i.d { background: var(--t-accent); }
+:root[data-themed] .inst { background: var(--t-card); border-color: var(--t-line); }
+:root[data-themed] .inst div { background: repeating-linear-gradient(90deg, var(--t-accent) 0 10px, var(--t-card) 10px 12px); }
