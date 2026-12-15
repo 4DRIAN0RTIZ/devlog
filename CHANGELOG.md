@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-15
 
 ### CI
 
@@ -13,14 +13,19 @@ All notable changes to this project are documented here.
 
 - Add roadmap issue template ([18d7db9](https://github.com/4DRIAN0RTIZ/devlog/commit/18d7db9e6c59f7c5d8cf3ad03832d6cda2bc5bee))
 
+### Features
+
+- Update API endpoint and display descriptions ([9b9bd09](https://github.com/4DRIAN0RTIZ/devlog/commit/9b9bd099d4fc221a7c42dfadb2847ea9a486d833))
+- Improve dashboard accessibility ([decca23](https://github.com/4DRIAN0RTIZ/devlog/commit/decca237e09adda83d0f0464bf71a9980c6af1dd))
+
+## [0.0.0] - 2026-10-14
+
 ### Documentation
 
 - Add live link to README ([0534e1e](https://github.com/4DRIAN0RTIZ/devlog/commit/0534e1e086e8b73a31fe5d60049bebb10be6d5fe))
 
 ### Features
 
-- Update API endpoint and display descriptions ([9b9bd09](https://github.com/4DRIAN0RTIZ/devlog/commit/9b9bd099d4fc221a7c42dfadb2847ea9a486d833))
-- Improve dashboard accessibility ([decca23](https://github.com/4DRIAN0RTIZ/devlog/commit/decca237e09adda83d0f0464bf71a9980c6af1dd))
 - Initial devlog dashboard ([14634b5](https://github.com/4DRIAN0RTIZ/devlog/commit/14634b5d53a16ed3559d02a31d2ff80967d0d4a1))
 
 
