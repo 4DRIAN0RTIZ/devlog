@@ -19,6 +19,7 @@ All notable changes to this project are documented here.
 
 ### Features
 
+- Update API endpoint and display descriptions ([9b9bd09](https://github.com/4DRIAN0RTIZ/devlog/commit/9b9bd099d4fc221a7c42dfadb2847ea9a486d833))
 - Improve dashboard accessibility ([decca23](https://github.com/4DRIAN0RTIZ/devlog/commit/decca237e09adda83d0f0464bf71a9980c6af1dd))
 - Initial devlog dashboard ([14634b5](https://github.com/4DRIAN0RTIZ/devlog/commit/14634b5d53a16ed3559d02a31d2ff80967d0d4a1))
 
