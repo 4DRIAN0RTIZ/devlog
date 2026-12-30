@@ -53,19 +53,8 @@
 
 :root[data-themed] details.month > summary,
 :root[data-themed] .filterbar,
-:root[data-themed] .clippy { background: var(--t-card); border-color: var(--t-line); }
 
-:root[data-themed] .lights { background: var(--t-card); border-color: var(--t-line); }
-:root[data-themed] .lights i { background: var(--t-line); }
-:root[data-themed] .lights i.on-r { background: var(--t-bad); }
-:root[data-themed] .lights i.on-a { background: var(--t-warn); }
-:root[data-themed] .lights i.on-g { background: var(--t-good); }
-:root[data-themed] .vu { background: var(--t-card); border-color: var(--t-line); }
-:root[data-themed] .vu div.col { color: var(--t-good); }
-:root[data-themed] .vu .bar2 { background: linear-gradient(var(--t-bad), var(--t-warn) 35%, var(--t-good) 70%); }
 :root[data-themed] .tama { background: var(--t-card); border-color: var(--t-line); }
 :root[data-themed] .defrag { background: var(--t-card); border-color: var(--t-line); }
 :root[data-themed] .defrag i { background: var(--t-card); border-color: var(--t-line); }
 :root[data-themed] .defrag i.d { background: var(--t-accent); }
-:root[data-themed] .inst { background: var(--t-card); border-color: var(--t-line); }
-:root[data-themed] .inst div { background: repeating-linear-gradient(90deg, var(--t-accent) 0 10px, var(--t-card) 10px 12px); }
