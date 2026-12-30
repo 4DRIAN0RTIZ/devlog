@@ -4,7 +4,7 @@ import { logPromises, state } from './state.js';
 
 function getJson(url) {
 	return fetch(url, { headers: { accept: 'application/json' } }).then((response) => {
-		if (!response.ok) throw new Error(`HTTP ${response.status}`);
+		if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status });
 		return response.json();
 	});
 }
@@ -12,13 +12,17 @@ function getJson(url) {
 export function loadLog(item) {
 	const key = item.name;
 	if (!logPromises[key]) {
+		const save = (markdown, failed) => {
+			state.logs[key] = { version: item.currentVersion, releases: markdown ? parseChangelog(markdown) : [], raw: markdown || null, failed };
+		};
 		logPromises[key] = getJson(`${API}/changelog?repo=${encodeURIComponent(item.repo)}`)
-			.then((data) => {
-				state.logs[key] = data?.markdown
-					? { version: item.currentVersion, releases: parseChangelog(data.markdown), raw: data.markdown }
-					: { version: item.currentVersion, releases: [], raw: null };
-			})
-			.catch(() => { state.logs[key] = { version: item.currentVersion, releases: [], raw: null }; });
+			.then((data) => save(data?.markdown, false))
+			.catch((error) => {
+				// A 404 means there is no CHANGELOG.md; anything else is retried.
+				const failed = error.status !== 404;
+				save(null, failed);
+				if (failed) delete logPromises[key];
+			});
 	}
 	return logPromises[key];
 }
@@ -27,6 +31,8 @@ export const loadAllLogs = () => Promise.all(state.items.map(loadLog));
 
 export function refresh() {
 	return getJson(`${API}/activity?all=1`).then((data) => {
+		// The endpoint answers 200 with `error: true` when GitHub fails.
+		if (data.error) throw new Error('Upstream error');
 		const items = data.items || [];
 		const changed = JSON.stringify(items) !== JSON.stringify(state.items) || !state.loadedOnce;
 		items.forEach((item) => {
@@ -38,7 +44,8 @@ export function refresh() {
 		});
 		state.items = items;
 		state.error = false;
-		state.updatedAt = new Date();
+		state.stale = Boolean(data.stale);
+		state.updatedAt = data.generatedAt ? new Date(data.generatedAt) : null;
 		state.loadedOnce = true;
 		return changed;
 	}).catch(() => {

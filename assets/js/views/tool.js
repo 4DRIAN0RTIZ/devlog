@@ -10,7 +10,8 @@ export function renderTool(toolSlug) {
 	}
 	const log = state.logs[item.name];
 	let body = '<p><i>Cargando changelog...</i></p>';
-	if (log && !log.raw) body = '<p><i>Este repositorio no tiene CHANGELOG.md.</i></p>';
+	if (log?.failed) body = '<p><i>No se pudo cargar el changelog. Se reintentar&aacute; en el pr&oacute;ximo ciclo.</i></p>';
+	else if (log && !log.raw) body = '<p><i>Este repositorio no tiene CHANGELOG.md.</i></p>';
 	else if (log && !log.releases.length) body = `<pre>${escapeHtml(log.raw)}</pre>`;
 	else if (log) body = log.releases.map((release) => `<div class="post" id="v-${slug(release.version)}"><div class="head"><b>v${escapeHtml(release.version)}</b> <small>&mdash; ${escapeHtml(release.date || 'sin fecha')}</small></div><div class="body">${releaseHtml(release)}</div></div>`).join('');
 	const toc = log?.releases.length ? `<h2>&Iacute;ndice de versiones</h2><ul>${log.releases.map((release) => `<li>v${escapeHtml(release.version)} <small>${escapeHtml(release.date || '')}</small></li>`).join('')}</ul>` : '';
