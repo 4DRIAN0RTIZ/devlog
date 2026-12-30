@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Bug Fixes
+
+- Show only the data time in the footer ([9b51a70](https://github.com/4DRIAN0RTIZ/devlog/commit/9b51a70b90e5b4a3694dcc6255b1953097122e3b))
+
 ## [0.2.1] - 2026-12-30
 
 ### Bug Fixes
