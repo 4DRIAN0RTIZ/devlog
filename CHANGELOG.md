@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Features
+
+- Simplify the control panel ([f438c77](https://github.com/4DRIAN0RTIZ/devlog/commit/f438c77074f9b35624b754fb88dddd8f6551a33e))
+
 ## [0.2.2] - 2026-12-30
 
 ### Bug Fixes
