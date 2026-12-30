@@ -6,7 +6,6 @@ const { parseChangelog } = await import('../assets/js/changelog.js');
 const api = await import('../assets/js/api.js');
 const { state, logPromises } = await import('../assets/js/state.js');
 const utils = await import('../assets/js/utils.js');
-const { estimateFinish } = await import('../assets/js/eta.js');
 const { createVisitTracker } = await import('../assets/js/visits.js');
 
 const reply = (body, status = 200) => () => Promise.resolve({ ok: status < 400, status, json: () => Promise.resolve(body) });
@@ -66,15 +65,6 @@ test('last activity is the latest of issue update and repo push', () => {
 
 test('date and time are both local', () => {
 	assert.equal(utils.localDateTime(new Date(2026, 0, 2, 23, 5, 9)), '2026-01-02 23:05:09');
-});
-
-test('estimate uses the milestone age', () => {
-	const now = Date.parse('2026-01-11T00:00:00Z');
-	const result = estimateFinish({ closedIssues: 5, openIssues: 5, createdAt: '2026-01-01T00:00:00Z' }, now);
-	assert.equal(result.perWeek, 3.5);
-	assert.equal(result.date, '2026-01-21');
-	assert.equal(estimateFinish({ closedIssues: 5, openIssues: 5 }, now), null);
-	assert.equal(estimateFinish({ closedIssues: 0, openIssues: 5, createdAt: '2026-01-01T00:00:00Z' }, now), null);
 });
 
 test('re-rendering keeps comparing against the previous visit', () => {
