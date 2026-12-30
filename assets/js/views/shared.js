@@ -1,5 +1,5 @@
 import { POLL_MS } from '../config.js';
-import { byId, day, escapeHtml, monthShort, safeUrl, slug } from '../utils.js';
+import { byId, day, escapeHtml, localDateTime, monthShort, safeUrl, slug } from '../utils.js';
 import { state } from '../state.js';
 
 export function visibilityBadge(item) {
@@ -36,9 +36,13 @@ function sidebar(current) {
 
 export function stamp() {
 	const footer = byId('foot');
-	footer.innerHTML = state.loadedOnce
-		? `Actualizado el ${day(state.updatedAt.toISOString())} ${state.updatedAt.toTimeString().slice(0, 8)} &middot; refresco autom&aacute;tico cada ${POLL_MS / 1000} s${state.error ? ' &middot; <span style="color:var(--t-bad,#f00)">sin conexi&oacute;n, mostrando datos anteriores</span>' : ''}`
-		: 'Cargando...';
+	if (!state.loadedOnce) {
+		footer.innerHTML = 'Cargando...';
+		return;
+	}
+	const time = state.updatedAt ? `Datos del ${localDateTime(state.updatedAt)}` : 'Hora de los datos desconocida';
+	const warning = state.error ? 'sin conexi&oacute;n, mostrando datos anteriores' : state.stale ? 'GitHub no responde, datos antiguos' : '';
+	footer.innerHTML = `${time} &middot; se consulta cada ${POLL_MS / 1000} s (la cach&eacute; puede durar 30 min)${warning ? ` &middot; <span style="color:var(--t-bad,#f00)">${warning}</span>` : ''}`;
 }
 
 export function frame(subtitle, current, mainHtml) {

@@ -15,6 +15,8 @@ export function parseChangelog(markdown) {
 			release = { version: match[1], date: match[2] || null, sections: [] };
 			releases.push(release);
 			section = null;
+		} else if (/^##\s/.test(line)) {
+			release = null;
 		} else if (!release) {
 			return;
 		} else if ((match = line.match(/^###\s+(.*)$/))) {

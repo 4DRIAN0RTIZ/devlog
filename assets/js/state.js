@@ -1,4 +1,4 @@
-export const state = { items: [], logs: {}, loadedOnce: false, error: false, updatedAt: null };
+export const state = { items: [], logs: {}, loadedOnce: false, error: false, stale: false, updatedAt: null };
 export const logPromises = {};
 
 let cleanups = [];
