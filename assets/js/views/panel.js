@@ -1,20 +1,19 @@
-import { entries } from '../api.js';
+import { estimateFinish } from '../eta.js';
 import { addCleanup, state } from '../state.js';
-import { ageInDays, byId, escapeHtml, safeUrl } from '../utils.js';
+import { ageInDays, byId, escapeHtml, lastActivity, safeUrl } from '../utils.js';
+import { createVisitTracker } from '../visits.js';
 import { frame } from './shared.js';
 
 export function renderPanel() {
 	frame('Panel de control :: instrumentos, medidores y adivinanzas con los datos de /activity', null,
-		'<h2>Estado general</h2><table><tr><td><div class="lights" id="lights"></div></td><td><div class="clippy" id="clippy"></div></td></tr></table><h2>V&uacute;metro de progreso</h2><div class="vu" id="vu"></div><h2>Mascotas</h2><p><small>Su &aacute;nimo depende de hace cu&aacute;nto las toqu&eacute;.</small></p><div class="tamas" id="tamas"></div><h2>Reloj desde el &uacute;ltimo toque</h2><table class="data clock" id="clock"></table><h2>Radar</h2><p><small>Cerca del centro = reciente. Amarillo parpadeante = en curso.</small></p><div id="radar"></div><h2>Desfragmentador e instalador</h2><p><label for="tool">Hito de:</label> <select id="tool"></select> <button id="defragBtn" type="button">Desfragmentar</button> <small id="defragInfo"></small></p><div class="defrag" id="defrag"></div><p><small id="instMsg"></small></p><div class="inst"><div id="instBar"></div></div><h2>Tabla ordenable</h2><p><small>(clic en una cabecera para ordenar)</small></p><table class="data sortable" id="sortable"></table><h2>Desde tu &uacute;ltima visita</h2><div id="diff"></div><h2>&iquest;Cu&aacute;ndo termina?</h2><p><small>C&aacute;lculo ingenuo: issues cerrados &divide; d&iacute;as desde el primer release.</small></p><table class="data" id="eta"></table><h2>Nube de pendientes</h2><p><small>Tama&ntilde;o = issues abiertos en el hito.</small></p><div class="cloud" id="cloud"></div>');
+		'<h2>Estado general</h2><table><tr><td><div class="lights" id="lights"></div></td><td><div class="clippy" id="clippy"></div></td></tr></table><h2>V&uacute;metro de progreso</h2><div class="vu" id="vu"></div><h2>Mascotas</h2><p><small>Su &aacute;nimo depende de hace cu&aacute;nto las toqu&eacute;.</small></p><div class="tamas" id="tamas"></div><h2>Reloj desde el &uacute;ltimo toque</h2><table class="data clock" id="clock"></table><h2>Radar</h2><p><small>Cerca del centro = reciente. Amarillo parpadeante = en curso.</small></p><div id="radar"></div><h2>Desfragmentador e instalador</h2><p><label for="tool">Hito de:</label> <select id="tool"></select> <button id="defragBtn" type="button">Desfragmentar</button> <small id="defragInfo"></small></p><div class="defrag" id="defrag"></div><p><small id="instMsg"></small></p><div class="inst"><div id="instBar"></div></div><h2>Tabla ordenable</h2><p><small>(clic en una cabecera para ordenar)</small></p><table class="data sortable" id="sortable"></table><h2>Desde tu &uacute;ltima visita</h2><div id="diff"></div><h2>&iquest;Cu&aacute;ndo termina?</h2><p><small>C&aacute;lculo ingenuo: issues cerrados del hito &divide; d&iacute;as desde que se cre&oacute; el hito.</small></p><table class="data" id="eta"></table><h2>Nube de pendientes</h2><p><small>Tama&ntilde;o = issues abiertos en el hito.</small></p><div class="cloud" id="cloud"></div>');
 	initPanel();
 }
 
 function initPanel() {
-	const firstRelease = {};
-	entries().forEach((entry) => { if (!firstRelease[entry.tool.name] || entry.date < firstRelease[entry.tool.name]) firstRelease[entry.tool.name] = entry.date; });
 	const tools = state.items.map((item) => ({
 		name: item.name, version: item.currentVersion, working: item.status === 'working', milestone: item.milestone,
-		updatedAt: item.updatedAt, url: safeUrl(item.url), firstRelease: firstRelease[item.name] || null,
+		updatedAt: lastActivity(item), url: safeUrl(item.url), milestoneStats: item.milestoneStats,
 		stats: item.milestoneStats ? { closed: item.milestoneStats.closedIssues, open: item.milestoneStats.openIssues, total: item.milestoneStats.totalIssues, progress: item.milestoneStats.progress } : null,
 	}));
 	const now = Date.now();
@@ -70,7 +69,7 @@ function initPanel() {
 	initDefragmenter(tools);
 	initSortableTable(tools, progress, openIssues, age);
 	initVisitDiff(tools);
-	initEta(tools, age, now, DAY);
+	initEta(tools, now);
 	const maxOpen = Math.max(...tools.map(openIssues), 1);
 	byId('cloud').innerHTML = tools.map((tool) => `<a href="${escapeHtml(tool.url)}" style="font-size:${Math.round(11 + 26 * openIssues(tool) / maxOpen)}px">${escapeHtml(tool.name)}</a>`).join(' ');
 }
@@ -114,18 +113,25 @@ function initSortableTable(tools, progress, openIssues, age) {
 	draw();
 }
 
+let compareVisit = null;
+
 function initVisitDiff(tools) {
 	let output = '';
 	try {
-		const previous = JSON.parse(localStorage.getItem('devlog:versions') || 'null');
-		const current = Object.fromEntries(tools.map((tool) => [tool.name, tool.version || '-']));
-		if (!previous) output = 'Primera visita. Guard&eacute; el estado: la pr&oacute;xima vez te mostrar&eacute; qu&eacute; cambi&oacute;.';
-		else { const changed = tools.filter((tool) => previous[tool.name] !== current[tool.name]).map((tool) => `${escapeHtml(tool.name)}: ${escapeHtml(previous[tool.name] || 'nuevo')} &rarr; <b>${escapeHtml(current[tool.name])}</b>`); output = changed.length ? `<ul><li>${changed.join('</li><li>')}</li></ul>` : 'Sin cambios desde tu &uacute;ltima visita.'; }
-		localStorage.setItem('devlog:versions', JSON.stringify(current));
+		compareVisit ||= createVisitTracker(localStorage);
+		const changed = compareVisit(tools);
+		if (!changed) output = 'Primera visita. Guard&eacute; el estado: la pr&oacute;xima vez te mostrar&eacute; qu&eacute; cambi&oacute;.';
+		else if (!changed.length) output = 'Sin cambios desde tu &uacute;ltima visita.';
+		else output = `<ul>${changed.map((change) => `<li>${escapeHtml(change.name)}: ${escapeHtml(change.from || 'nuevo')} &rarr; <b>${escapeHtml(change.to)}</b></li>`).join('')}</ul>`;
 	} catch { output = 'Tu navegador no deja guardar estado local.'; }
 	byId('diff').innerHTML = output;
 }
 
-function initEta(tools, age, now, dayMs) {
-	byId('eta').innerHTML = `<tr><th>Herramienta</th><th>Abiertos</th><th>Ritmo</th><th>Fecha estimada</th></tr>${tools.filter((tool) => tool.stats && tool.stats.open > 0).map((tool) => { const days = Math.max(1, tool.firstRelease ? age(tool.firstRelease) : 0), closed = tool.stats.closed; if (!tool.firstRelease || closed === 0) return `<tr><td>${escapeHtml(tool.name)}</td><td>${tool.stats.open}</td><td colspan="2">sin datos suficientes</td></tr>`; const rate = closed / days, estimate = new Date(now + (tool.stats.open / rate) * dayMs).toISOString().slice(0, 10); return `<tr><td>${escapeHtml(tool.name)}</td><td>${tool.stats.open}</td><td>${(rate * 7).toFixed(1)} issues/sem</td><td>${estimate}</td></tr>`; }).join('')}`;
+function initEta(tools, now) {
+	const rows = tools.filter((tool) => tool.stats && tool.stats.open > 0).map((tool) => {
+		const estimate = estimateFinish(tool.milestoneStats, now);
+		const cells = estimate ? `<td>${estimate.perWeek.toFixed(1)} issues/sem</td><td>${estimate.date}</td>` : '<td colspan="2">sin datos suficientes</td>';
+		return `<tr><td>${escapeHtml(tool.name)}</td><td>${tool.stats.open}</td>${cells}</tr>`;
+	}).join('');
+	byId('eta').innerHTML = `<tr><th>Herramienta</th><th>Abiertos</th><th>Ritmo</th><th>Fecha estimada</th></tr>${rows}`;
 }

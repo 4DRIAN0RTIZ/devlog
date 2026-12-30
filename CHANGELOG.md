@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Bug Fixes
+
+- Show accurate dashboard data ([f04ed21](https://github.com/4DRIAN0RTIZ/devlog/commit/f04ed21eb9e9e188039969a41f59528f4122b9b7))
+
 ## [0.2.0] - 2026-12-15
 
 ### Features

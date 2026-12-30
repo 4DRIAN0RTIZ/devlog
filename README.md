@@ -14,4 +14,10 @@ Serve the folder with any static server (ES modules need HTTP, not `file://`):
 python3 -m http.server 8000
 ```
 
+## Test
+
+```sh
+node --test tests/*.mjs
+```
+
 Use `?api=<base-url>` to point it at another functions endpoint.
