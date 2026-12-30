@@ -1,4 +1,3 @@
-import { POLL_MS } from '../config.js';
 import { byId, day, escapeHtml, localDateTime, monthShort, safeUrl, slug } from '../utils.js';
 import { state } from '../state.js';
 
@@ -42,7 +41,7 @@ export function stamp() {
 	}
 	const time = state.updatedAt ? `Datos del ${localDateTime(state.updatedAt)}` : 'Hora de los datos desconocida';
 	const warning = state.error ? 'sin conexi&oacute;n, mostrando datos anteriores' : state.stale ? 'GitHub no responde, datos antiguos' : '';
-	footer.innerHTML = `${time} &middot; se consulta cada ${POLL_MS / 1000} s (la cach&eacute; puede durar 30 min)${warning ? ` &middot; <span style="color:var(--t-bad,#f00)">${warning}</span>` : ''}`;
+	footer.innerHTML = `${time}${warning ? ` &middot; <span style="color:var(--t-bad,#f00)">${warning}</span>` : ''}`;
 }
 
 export function frame(subtitle, current, mainHtml) {
